@@ -1,0 +1,18 @@
+import java.io.BufferedWriter; import java.io.FileWriter; import java.io.IOException;
+
+      public class AppendToFile {
+public static void main(String[] args) {
+String filePath = "students_data.txt"; // File to append data
+to
+String dataToAppend = "11, newstudent, 01-01-2000, 85.5,
+blue, 75, 80, 70";
+
+try (BufferedWriter bw = new BufferedWriter(new FileWriter(filePath, true))) {
+// Append new line with student data bw.newLine(); // add new line before appending bw.write(dataToAppend);
+System.out.println("Data appended successfully.");
+} catch (IOException e) {
+System.out.println("An error occurred while appending to the file.");
+e.printStackTrace();
+}
+}
+}
